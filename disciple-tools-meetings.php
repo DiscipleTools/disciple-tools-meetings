@@ -31,8 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return object|bool
  */
 function disciple_tools_meetings() {
-    $disciple_tools_meetings_required_dt_theme_version = '1.0';
-    $wp_theme = wp_get_theme();
+    $disciple_tools_meetings_required_dt_theme_version = '1.83.9';
+    $wp_theme = wp_get_theme( get_template() );
     $version = $wp_theme->version;
 
     /*

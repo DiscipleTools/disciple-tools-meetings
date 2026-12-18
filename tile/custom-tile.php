@@ -115,9 +115,9 @@ class Disciple_Tools_Meetings_Tile
          */?>
          <div class="section-subheader" style="display:initial"><?php esc_html_e( 'Past Meetings', 'disciple-tools-meetings' )?></div>
         <ul class="meetings_list">
-          <?
-            foreach($this_post['meetings'] as $meeting){
-                echo "<li><a href=". $meeting['permalink'] . ">" . $meeting['post_title'] . "</a></li>";
+            <?php
+            foreach ( $this_post['meetings'] as $meeting ){
+                echo '<li><a href="' . esc_url( $meeting['permalink'] ) . '">' . esc_html( $meeting['post_title'] ) . '</a></li>';
             }?>
         </ul>
           <button id="disciple_tools_create_meetings-button" class="button"><?php esc_html_e( 'Create A Meeting', 'disciple-tools-meetings' ) ?></button>
@@ -254,8 +254,12 @@ class Disciple_Tools_Meetings_Tile
                        document.querySelector("#disciple_tools_meeting_type").value = "";
                         document.querySelector("#disciple_tools_meeting_notes").value = "";
                         document.querySelectorAll('.attendeeCheckbox').forEach((attendee) => { attendee.checked = false; })
-                        let newMeeting_listItem = `<li><a href="${newMeeting.permalink}">${newMeeting.name}</a></li>`
-                        document.querySelector('.meetings_list').insertAdjacentHTML('beforeend', newMeeting_listItem);
+                        let newMeeting_listItem = document.createElement('li');
+                        let newMeeting_link = document.createElement('a');
+                        newMeeting_link.href = newMeeting.permalink;
+                        newMeeting_link.textContent = newMeeting.name;
+                        newMeeting_listItem.appendChild(newMeeting_link);
+                        document.querySelector('.meetings_list').appendChild(newMeeting_listItem);
                     });
                 });
             </script>
