@@ -115,7 +115,7 @@ class Disciple_Tools_Meetings_Tile
          */?>
          <div class="section-subheader" style="display:initial"><?php esc_html_e( 'Past Meetings', 'disciple-tools-meetings' )?></div>
         <ul class="meetings_list">
-          <?php
+            <?php
             foreach ( $this_post['meetings'] as $meeting ){
                 echo '<li><a href="' . esc_url( $meeting['permalink'] ) . '">' . esc_html( $meeting['post_title'] ) . '</a></li>';
             }?>
